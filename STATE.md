@@ -13,3 +13,9 @@
 ## Handoff
 - Local only. Nothing pushed. Theme: Astro portfolio starter (MIT), replaced by minimal B/W layout.
 - Edit content in src/data/*.json. Preview: npm run dev.
+
+## v1.1 design pass (local, not pushed)
+- New layout: hero with fact chips, project/publication/thesis cards, WellWatch inline SVG flow, experience timeline with 3 sub-headings (grouping by bullet index in src/pages/index.astro), "For AI agents" section (MCP "coming soon", no URL).
+- Light/dark: prefers-color-scheme plus toggle (localStorage "theme"). Navy #1f3a68 (light), #8db4f0 (dark). Font: Inter Tight Variable via @fontsource-variable/inter-tight (self-hosted).
+- About text: "about" in src/data/profile.json (TODO(mehmet-text) comment in src/pages/index.astro).
+- No data/*.json wording changed. Checks: build, grep dist, mcp npm test pass.

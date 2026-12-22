@@ -13,70 +13,143 @@ const jsonld = {
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Middle East Technical University' },
   sameAs: [profile.links.github, profile.links.linkedin],
 };
+const ww = projects.find((p) => p.id === 'wellwatch');
+const earlier = projects.filter((p) => p.url);
+const chips = ['3 years at Turkish Petroleum', 'SPE paper, 2026', 'MSc, METU'];
+const groups = [
+  { title: 'LLM and agents', idx: [0, 1, 2] },
+  { title: 'Data and ML', idx: [3, 4, 5] },
+  { title: 'Product ownership', idx: [6] },
+];
 ---
 <Base title={`${profile.name}, ${profile.headline}`} description={profile.about} jsonld={jsonld}>
-  <header>
-    <h1>{profile.name}</h1>
-    <p class="muted">{profile.headline}. {profile.location}. {profile.remote}.</p>
-    <!-- TODO(mehmet-text): replace this interim summary with your own about-me paragraph -->
-    <p>{profile.about}</p>
-    <ul>{profile.facts.map((f) => <li>{f}</li>)}</ul>
-    <div class="links">
-      <a class="btn" href="/Mehmet_Uygur_CV.pdf">CV (PDF)</a>
-      <a class="btn" href={profile.links.linkedin}>LinkedIn</a>
-      <a class="btn" href={profile.links.github}>GitHub</a>
-      <button class="btn" id="email-btn" type="button" data-u="muygur1997" data-d="gmail.com">Show email</button>
-    </div>
-    <noscript><p class="muted">{profile.email_obfuscated}</p></noscript>
-  </header>
+  <div class="wrap">
+    <div class="topbar"><button class="theme" id="theme-btn" type="button" aria-label="Switch between light and dark mode">Theme</button></div>
 
-  <section>
-    <h2>Projects</h2>
-    {projects.filter((p) => p.id === 'wellwatch').map((p) => (
-      <div><h3>{p.name}<span class="tag">{p.status}</span></h3><p>{p.summary}</p></div>
-    ))}
-  </section>
-
-  <section>
-    <h2>Publications</h2>
-    {pubs.publications.map((p) => (
-      <p><a href={p.doi}>{p.title}</a>. {p.venue}, {p.date}. {p.id}.</p>
-    ))}
-  </section>
-
-  <section>
-    <h2>Thesis</h2>
-    <h3>{pubs.thesis.title}</h3>
-    <p class="muted">{pubs.thesis.status}</p>
-    <p>{pubs.thesis.summary}</p>
-  </section>
-
-  <section>
-    <h2>Experience</h2>
-    {cv.experience.map((e) => (
+    <header class="hero">
       <div>
-        <h3>{e.role}, {e.company}</h3>
-        <p class="muted">{e.dates}, {e.location}</p>
-        <ul>{e.bullets.map((b) => <li>{b}</li>)}</ul>
+        <h1>{profile.name}</h1>
+        <p class="role">{profile.headline}</p>
+        <p class="where">{profile.location}. {profile.remote}.</p>
+        <!-- TODO(mehmet-text): replace this interim summary with your own about-me paragraph. Edit "about" in src/data/profile.json -->
+        <p class="about">{profile.about}</p>
+        <ul class="chips" aria-label="Key facts">{chips.map((c) => <li>{c}</li>)}</ul>
+        <div class="links">
+          <a class="btn primary" href="/Mehmet_Uygur_CV.pdf">CV (PDF)</a>
+          <a class="btn" href={profile.links.linkedin}>LinkedIn</a>
+          <a class="btn" href={profile.links.github}>GitHub</a>
+          <button class="btn" id="email-btn" type="button" data-u="muygur1997" data-d="gmail.com">Show email</button>
+        </div>
+        <noscript><p class="muted">{profile.email_obfuscated}</p></noscript>
       </div>
-    ))}
-  </section>
+      <aside class="hero-side">
+        <dl class="facts-panel">
+          {profile.facts.map((f) => <div><dd style="margin:0;color:var(--fg);font-size:1rem">{f}</dd></div>)}
+        </dl>
+      </aside>
+    </header>
 
-  <section>
-    <h2>Earlier ML work</h2>
-    <ul>
-      {projects.filter((p) => p.url).map((p) => (
-        <li><a href={p.url}>{p.name}</a>. {p.summary}</li>
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid two">
+        {ww && (
+          <article class="card span2">
+            <h3>{ww.name}<span class="badge">{ww.status}</span></h3>
+            <p>{ww.summary}</p>
+            <div class="diagram">
+              <svg viewBox="0 0 360 150" role="img" aria-labelledby="ww-t">
+                <title id="ww-t">WellWatch flow: Petrobras 3W public data, detectors, MLflow, Evidently drift, MCP server, agent notes</title>
+                <defs><g id="ah"><polygon points="0,-4 7,0 0,4" /></g></defs>
+                <rect x="0.5" y="8.5" width="104" height="46" rx="8" /><text x="52" y="29">Petrobras 3W</text><text x="52" y="45">public data</text>
+                <rect x="128.5" y="8.5" width="104" height="46" rx="8" /><text x="180" y="36">Detectors</text>
+                <rect x="256.5" y="8.5" width="103" height="46" rx="8" /><text x="308" y="36">MLflow</text>
+                <rect x="0.5" y="98.5" width="104" height="46" rx="8" /><text x="52" y="119">Evidently</text><text x="52" y="135">drift</text>
+                <rect x="128.5" y="98.5" width="104" height="46" rx="8" /><text x="180" y="126">MCP server</text>
+                <rect class="end" x="256.5" y="98.5" width="103" height="46" rx="8" /><text x="308" y="126">Agent notes</text>
+                <path d="M105 31 H122" /><use href="#ah" x="127" y="31" />
+                <path d="M233 31 H250" /><use href="#ah" x="255" y="31" />
+                <path d="M308 55 V76 H52 V92" /><use href="#ah" x="52" y="97" transform="rotate(90 52 97)" />
+                <path d="M105 121 H122" /><use href="#ah" x="127" y="121" />
+                <path d="M233 121 H250" /><use href="#ah" x="255" y="121" />
+              </svg>
+            </div>
+          </article>
+        )}
+        {earlier.map((p) => (
+          <article class="card">
+            <h3>{p.name}<span class="badge quiet">{p.status}</span></h3>
+            <p>{p.summary}</p>
+            <a class="more" href={p.url}>View on GitHub</a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="publication">
+      <h2>Publication and thesis</h2>
+      <div class="grid two">
+        {pubs.publications.map((p) => (
+          <article class="card">
+            <h3>{p.type}<span class="badge quiet">{p.date}</span></h3>
+            <p><strong>{p.title}</strong></p>
+            <p class="muted">{p.venue}. {p.id}.</p>
+            <a class="more" href={p.doi}>Read the paper (DOI)</a>
+          </article>
+        ))}
+        <article class="card">
+          <h3>Thesis<span class="badge quiet">in progress</span></h3>
+          <p><strong>{pubs.thesis.title}</strong></p>
+          <p class="muted">{pubs.thesis.status}</p>
+          <p>{pubs.thesis.summary}</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      {cv.experience.map((e) => (
+        <div class="timeline">
+          <h3>{e.role}, {e.company}</h3>
+          <p class="meta">{e.dates}. {e.location}.</p>
+          {groups.map((g) => (
+            <div class="group">
+              <h4>{g.title}</h4>
+              <ul>{g.idx.map((i) => e.bullets[i] && <li>{e.bullets[i]}</li>)}</ul>
+            </div>
+          ))}
+        </div>
       ))}
-    </ul>
-  </section>
+      <div class="edu">
+        {cv.education.map((e) => <p><strong>{e.degree}</strong>, {e.school}. <span class="muted">{e.dates}</span></p>)}
+      </div>
+    </section>
 
-  <p class="muted" style="margin-top:3rem;font-size:.85rem">Machine-readable: <a href="/llms.txt">llms.txt</a>, <a href="/index.md">Markdown</a>, <a href="/data/profile.json">JSON</a>.</p>
+    <section id="agents" class="agents">
+      <h2>For AI agents</h2>
+      <p>This site has plain-text and JSON versions of the same content. An MCP server is coming soon.</p>
+      <ul>
+        <li><a href="/llms.txt">llms.txt</a></li>
+        <li><a href="/index.md">index.md</a></li>
+        <li><a href="/data/profile.json">data/profile.json</a></li>
+        <li><a href="/data/cv.json">data/cv.json</a></li>
+        <li><a href="/data/projects.json">data/projects.json</a></li>
+        <li><a href="/data/publications.json">data/publications.json</a></li>
+      </ul>
+    </section>
+
+    <footer>{profile.name}. {profile.location}.</footer>
+  </div>
 
   <script is:inline>
     document.getElementById('email-btn').addEventListener('click', function (e) {
       var b = e.currentTarget, a = b.dataset.u + '@' + b.dataset.d;
       var l = document.createElement('a'); l.href = 'mailto:' + a; l.textContent = a; b.replaceWith(l);
+    });
+    document.getElementById('theme-btn').addEventListener('click', function () {
+      var r = document.documentElement;
+      var dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      r.dataset.theme = dark ? 'light' : 'dark';
+      try { localStorage.setItem('theme', r.dataset.theme); } catch (e) {}
     });
   </script>
 </Base>
