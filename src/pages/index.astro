@@ -80,7 +80,7 @@ const groups = [
           </article>
         )}
         {earlier.map((p) => (
-          <article class="card">
+          <article class={earlier.length === 1 ? "card span2" : "card"}>
             <h3>{p.name}<span class="badge quiet">{p.status}</span></h3>
             <p>{p.summary}</p>
             <a class="more" href={p.url}>View on GitHub</a>
