@@ -7,6 +7,7 @@
       "dates": "Nov 2023 to present",
       "bullets": [
         "Work on agentic software day to day. Evaluated and set up Mastra, a TypeScript agent framework, as the base for the team's self-hosted LLM work. A TypeScript developer on the team builds the workflows.",
+        "Recently started managing the team's NVIDIA DGX Spark machines for local models, and building a pipeline across them and AWS, where I use Amazon Bedrock.",
         "Designed a meeting pipeline that transcribes recordings with local speech-to-text models and writes structured summaries, so recordings never leave the company network.",
         "Apply machine learning to multivariate time-series and industrial sensor data, mainly anomaly detection.",
         "Sole owner of the ETL pipelines on Cognite Data Fusion: built 4 ingestion pipelines from separate industrial data sources, designed 10+ data models, and wrote 20+ SQL transformations to load and validate the data.",
@@ -16,49 +17,14 @@
     }
   ],
   "education": [
-    {
-      "school": "Middle East Technical University (METU)",
-      "degree": "MSc, Information Systems",
-      "dates": "2023 to 2027 (expected)"
-    },
-    {
-      "school": "Middle East Technical University (METU)",
-      "degree": "BSc, Electrical and Electronics Engineering",
-      "dates": "2015 to 2022"
-    }
+    { "school": "Middle East Technical University (METU)", "degree": "MSc, Information Systems", "dates": "2023 to 2027 (expected)" },
+    { "school": "Middle East Technical University (METU)", "degree": "BSc, Electrical and Electronics Engineering", "dates": "2015 to 2022" }
   ],
   "skills": {
-    "Languages": [
-      "Python",
-      "SQL"
-    ],
-    "LLM and agents": [
-      "Self-hosted model serving",
-      "Local speech-to-text",
-      "Mastra",
-      "RAG pipelines"
-    ],
-    "Machine learning": [
-      "PyTorch",
-      "TensorFlow",
-      "scikit-learn",
-      "XGBoost",
-      "Multivariate time-series anomaly detection",
-      "Graph neural networks"
-    ],
-    "Platforms": [
-      "Linux",
-      "Docker",
-      "GitHub Actions",
-      "AWS",
-      "Azure",
-      "GCP",
-      "Cognite Data Fusion"
-    ]
+    "Languages": ["Python", "SQL"],
+    "LLM and agents": ["Self-hosted model serving", "Local speech-to-text", "Amazon Bedrock", "NVIDIA DGX Spark", "Mastra", "RAG pipelines"],
+    "Machine learning": ["PyTorch", "TensorFlow", "scikit-learn", "XGBoost", "Multivariate time-series anomaly detection", "Graph neural networks"],
+    "Platforms": ["Linux", "Docker", "GitHub Actions", "AWS", "Azure", "GCP", "Cognite Data Fusion"]
   },
-  "spoken_languages": [
-    "Turkish (native)",
-    "English (professional working proficiency)",
-    "Russian (elementary)"
-  ]
+  "spoken_languages": ["Turkish (native)", "English (professional working proficiency)", "Russian (elementary)"]
 }
