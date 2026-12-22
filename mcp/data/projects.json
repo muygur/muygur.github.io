@@ -1,0 +1,23 @@
+[
+  {
+    "id": "wellwatch",
+    "name": "WellWatch",
+    "status": "in progress",
+    "url": null,
+    "summary": "Fault-triage demo on the public Petrobras 3W dataset, built with MLflow, Airflow, Evidently and an MCP server."
+  },
+  {
+    "id": "is584-project",
+    "name": "IS584 course project",
+    "status": "earlier work",
+    "url": "https://github.com/muygur/is584-project",
+    "summary": "Retrieval-augmented generation project for a master's course. It holds retrieval models, an evaluation folder and interpretability analysis scripts."
+  },
+  {
+    "id": "di504-project",
+    "name": "DI504 course project",
+    "status": "earlier work",
+    "url": "https://github.com/muygur/di504-project",
+    "summary": "Course project on the BERT architecture with the Yelp dataset."
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "publications": [
+    {
+      "type": "Conference paper",
+      "title": "Benchmarking Topological Awareness: A Comparative Study of Physics-Informed vs. Learned Graph Architectures for System-Level Anomaly Detection in Offshore Subsea Networks",
+      "venue": "SPE Europe Energy Conference and Exhibition",
+      "date": "June 2026",
+      "id": "SPE-233180-MS",
+      "doi": "https://doi.org/10.2118/233180-ms"
+    }
+  ],
+  "thesis": {
+    "title": "Kolmogorov-Arnold Network based multivariate time-series anomaly detection: benchmarking and interpretability",
+    "status": "MSc thesis in progress, METU Information Systems",
+    "summary": "The thesis studies Kolmogorov-Arnold Networks for anomaly detection on multivariate sensor data. It uses Petrobras 3W, a public dataset of offshore oil well sensor data."
+  }
+}
