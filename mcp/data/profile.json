@@ -2,7 +2,7 @@
   "name": "Mehmet Uygur",
   "headline": "AI engineer, machine learning and LLM systems",
   "location": "Ankara, Türkiye",
-  "remote": "Open to remote work, hybrid roles and relocation",
+  "remote": "Open to remote collaboration",
   "site": "https://muygur.github.io",
   "links": {
     "github": "https://github.com/muygur",
@@ -15,5 +15,10 @@
     "Peer-reviewed SPE conference paper on graph-based anomaly detection",
     "MSc in Information Systems at METU, thesis in progress"
   ],
-  "about": "AI engineer with three years at Turkish Petroleum, working on machine learning, data pipelines and LLM systems. My current focus is chatbots and AI assistants."
+  "about": "AI engineer with three years at Turkish Petroleum, working on machine learning, data pipelines and LLM systems. My current focus is chatbots and AI assistants.",
+  "about_me": [
+    "I'm an AI engineer at Turkish Petroleum in Ankara. Right now I help our AI team build a local chatbot on NVIDIA DGX Spark machines and AWS, with agent frameworks like Mastra and pi-agent. I also pick up smaller projects when other teams ask, built with AI-assisted development.",
+    "What I enjoy most is building tools for learning and managing information, the \"second brain\" kind. I also like tuning the DGX Sparks and getting more out of GPUs.",
+    "Outside work I play football, go to the gym, and I'm a Thai massage therapist."
+  ]
 }

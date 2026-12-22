@@ -31,7 +31,6 @@ const groups = [
         <h1>{profile.name}</h1>
         <p class="role">{profile.headline}</p>
         <p class="where">{profile.location}. {profile.remote}.</p>
-        <!-- TODO(mehmet-text): replace this interim summary with your own about-me paragraph. Edit "about" in src/data/profile.json -->
         <p class="about">{profile.about}</p>
         <ul class="chips" aria-label="Key facts">{chips.map((c) => <li>{c}</li>)}</ul>
         <div class="links">
@@ -48,6 +47,11 @@ const groups = [
         </dl>
       </aside>
     </header>
+
+    <section id="about">
+      <h2>About</h2>
+      {profile.about_me.map((t) => <p class="about-me">{t}</p>)}
+    </section>
 
     <section id="projects">
       <h2>Projects</h2>

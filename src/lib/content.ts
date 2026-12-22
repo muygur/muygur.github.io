@@ -11,6 +11,8 @@ export function toMarkdown(): string {
   l.push(profile.about, '');
   for (const f of profile.facts) l.push(`- ${f}`);
   l.push('', `- CV: ${profile.links.cv}`, `- GitHub: ${profile.links.github}`, `- LinkedIn: ${profile.links.linkedin}`, `- Email: ${profile.email_obfuscated}`, '');
+  l.push('## About', '');
+  for (const t of profile.about_me) l.push(t, '');
   l.push('## Projects', '');
   for (const p of projects) l.push(`- ${p.name} (${p.status})${p.url ? ' ' + p.url : ''}: ${p.summary}`);
   l.push('', '## Publications', '');

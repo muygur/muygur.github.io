@@ -40,6 +40,7 @@ p, ul { margin: 0; }
 .role { font-size: clamp(1.15rem, 3vw, 1.45rem); font-weight: 500; margin-top: .75rem; }
 .where { color: var(--muted); margin-top: .35rem; }
 .about { margin-top: 1.25rem; max-width: 36rem; }
+.about-me { max-width: 40rem; margin: 0 0 0.9rem; }
 .chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
 .chips li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: .25rem .8rem; font-size: .9rem; font-weight: 500; }
 .links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
