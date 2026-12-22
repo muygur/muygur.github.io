@@ -1,0 +1,22 @@
+---
+import '../styles/global.css';
+const { title, description, jsonld } = Astro.props;
+const site = 'https://muygur.github.io';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={site + Astro.url.pathname} />
+    <link rel="alternate" type="text/markdown" href="/index.md" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" />
+    <link rel="icon" href="data:," />
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+  </head>
+  <body>
+    <main><slot /></main>
+  </body>
+</html>

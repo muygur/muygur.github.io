@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, cv, projects, pubs } from '../lib/content';
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: profile.site,
+  jobTitle: 'AI Engineer',
+  description: profile.headline,
+  address: { '@type': 'PostalAddress', addressLocality: 'Ankara', addressCountry: 'TR' },
+  worksFor: { '@type': 'Organization', name: 'Turkish Petroleum Offshore Technology Center' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Middle East Technical University' },
+  sameAs: [profile.links.github, profile.links.linkedin],
+};
+---
+<Base title={`${profile.name}, ${profile.headline}`} description={profile.about} jsonld={jsonld}>
+  <header>
+    <h1>{profile.name}</h1>
+    <p class="muted">{profile.headline}. {profile.location}. {profile.remote}.</p>
+    <!-- TODO(mehmet-text): replace this interim summary with your own about-me paragraph -->
+    <p>{profile.about}</p>
+    <ul>{profile.facts.map((f) => <li>{f}</li>)}</ul>
+    <div class="links">
+      <a class="btn" href="/Mehmet_Uygur_CV.pdf">CV (PDF)</a>
+      <a class="btn" href={profile.links.linkedin}>LinkedIn</a>
+      <a class="btn" href={profile.links.github}>GitHub</a>
+      <button class="btn" id="email-btn" type="button" data-u="muygur1997" data-d="gmail.com">Show email</button>
+    </div>
+    <noscript><p class="muted">{profile.email_obfuscated}</p></noscript>
+  </header>
+
+  <section>
+    <h2>Projects</h2>
+    {projects.filter((p) => p.id === 'wellwatch').map((p) => (
+      <div><h3>{p.name}<span class="tag">{p.status}</span></h3><p>{p.summary}</p></div>
+    ))}
+  </section>
+
+  <section>
+    <h2>Publications</h2>
+    {pubs.publications.map((p) => (
+      <p><a href={p.doi}>{p.title}</a>. {p.venue}, {p.date}. {p.id}.</p>
+    ))}
+  </section>
+
+  <section>
+    <h2>Thesis</h2>
+    <h3>{pubs.thesis.title}</h3>
+    <p class="muted">{pubs.thesis.status}</p>
+    <p>{pubs.thesis.summary}</p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    {cv.experience.map((e) => (
+      <div>
+        <h3>{e.role}, {e.company}</h3>
+        <p class="muted">{e.dates}, {e.location}</p>
+        <ul>{e.bullets.map((b) => <li>{b}</li>)}</ul>
+      </div>
+    ))}
+  </section>
+
+  <section>
+    <h2>Earlier ML work</h2>
+    <ul>
+      {projects.filter((p) => p.url).map((p) => (
+        <li><a href={p.url}>{p.name}</a>. {p.summary}</li>
+      ))}
+    </ul>
+  </section>
+
+  <p class="muted" style="margin-top:3rem;font-size:.85rem">Machine-readable: <a href="/llms.txt">llms.txt</a>, <a href="/index.md">Markdown</a>, <a href="/data/profile.json">JSON</a>.</p>
+
+  <script is:inline>
+    document.getElementById('email-btn').addEventListener('click', function (e) {
+      var b = e.currentTarget, a = b.dataset.u + '@' + b.dataset.d;
+      var l = document.createElement('a'); l.href = 'mailto:' + a; l.textContent = a; b.replaceWith(l);
+    });
+  </script>
+</Base>
