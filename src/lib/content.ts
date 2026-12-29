@@ -7,10 +7,10 @@ export { profile, cv, projects, pubs };
 
 export function toMarkdown(): string {
   const l: string[] = [];
-  l.push(`# ${profile.name}`, '', `${profile.headline}. ${profile.location}. ${profile.remote}.`, '');
+  l.push(`# ${profile.name}`, '', `${profile.headline}. ${profile.location}.`, '');
   l.push(profile.about, '');
   for (const f of profile.facts) l.push(`- ${f}`);
-  l.push('', `- CV: ${profile.links.cv}`, `- GitHub: ${profile.links.github}`, `- LinkedIn: ${profile.links.linkedin}`, `- Email: ${profile.email_obfuscated}`, '');
+  l.push('', `- GitHub: ${profile.links.github}`, `- LinkedIn: ${profile.links.linkedin}`, `- Email: ${profile.email_obfuscated}`, '');
   l.push('## About', '');
   for (const t of profile.about_me) l.push(t, '');
   l.push('## Projects', '');
@@ -20,7 +20,7 @@ export function toMarkdown(): string {
   l.push('', '## Thesis', '', `${pubs.thesis.title} (${pubs.thesis.status}). ${pubs.thesis.summary}`, '');
   l.push('## Experience', '');
   for (const e of cv.experience) {
-    l.push(`### ${e.role}, ${e.company}`, `${e.dates}, ${e.location}`, '');
+    l.push(`### ${e.role}`, `${e.dates}, ${e.location}`, '');
     for (const b of e.bullets) l.push(`- ${b}`);
   }
   l.push('', '## Education', '');

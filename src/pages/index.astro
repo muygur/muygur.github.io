@@ -9,13 +9,12 @@ const jsonld = {
   jobTitle: 'AI Engineer',
   description: profile.headline,
   address: { '@type': 'PostalAddress', addressLocality: 'Ankara', addressCountry: 'TR' },
-  worksFor: { '@type': 'Organization', name: 'Turkish Petroleum Offshore Technology Center' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Middle East Technical University' },
   sameAs: [profile.links.github, profile.links.linkedin],
 };
 const ww = projects.find((p) => p.id === 'wellwatch');
 const earlier = projects.filter((p) => p.url);
-const chips = ['3 years at Turkish Petroleum', 'SPE paper, 2026', 'MSc, METU'];
+const chips = ['3 years as an AI engineer', 'SPE paper, 2026', 'MSc, METU'];
 const groups = [
   { title: 'LLM and agents', idx: [0, 1, 2] },
   { title: 'Data and ML', idx: [3, 4, 5] },
@@ -30,11 +29,10 @@ const groups = [
       <div>
         <h1>{profile.name}</h1>
         <p class="role">{profile.headline}</p>
-        <p class="where">{profile.location}. {profile.remote}.</p>
+        <p class="where">{profile.location}</p>
         <p class="about">{profile.about}</p>
         <ul class="chips" aria-label="Key facts">{chips.map((c) => <li>{c}</li>)}</ul>
         <div class="links">
-          <a class="btn primary" href="/Mehmet_Uygur_CV.pdf">CV (PDF)</a>
           <a class="btn" href={profile.links.linkedin}>LinkedIn</a>
           <a class="btn" href={profile.links.github}>GitHub</a>
           <button class="btn" id="email-btn" type="button" data-u="muygur1997" data-d="gmail.com">Show email</button>
@@ -113,7 +111,7 @@ const groups = [
       <h2>Experience</h2>
       {cv.experience.map((e) => (
         <div class="timeline">
-          <h3>{e.role}, {e.company}</h3>
+          <h3>{e.role}</h3>
           <p class="meta">{e.dates}. {e.location}.</p>
           {groups.map((g) => (
             <div class="group">

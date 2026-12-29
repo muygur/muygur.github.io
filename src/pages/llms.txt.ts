@@ -14,7 +14,6 @@ const body = `# ${profile.name}
 - [Publications JSON](${profile.site}/data/publications.json)
 
 ## Links
-- [CV (PDF)](${profile.links.cv})
 - [GitHub](${profile.links.github})
 - [LinkedIn](${profile.links.linkedin})
 `;
